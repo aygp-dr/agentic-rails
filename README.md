@@ -12,7 +12,8 @@ The port plan is `.meta/port-plan.org`.
 
 Bare metal: Ruby 3.3.8 pinned by asdf (`.tool-versions`), Rails 8, SQLite. The development database lives in
 `$XDG_STATE_HOME/agentic-rails/`, not in the checkout, so a worktree slot isolates its data by setting
-`XDG_STATE_HOME`.
+`XDG_STATE_HOME`. In development and test, the session cookie is named for the checkout's path, so two checkouts open in
+one browser keep separate carts and their forms keep working.
 
 ```sh
 gmake serve          # migrate, seed, serve on 127.0.0.1:4900 (the review port)
