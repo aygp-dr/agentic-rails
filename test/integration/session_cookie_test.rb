@@ -1,4 +1,5 @@
 require "test_helper"
+require "open3"
 require "tmpdir"
 
 class SessionCookieTest < ActionDispatch::IntegrationTest
@@ -25,5 +26,15 @@ class SessionCookieTest < ActionDispatch::IntegrationTest
 
   test "outside local environments the name is the Rails default" do
     assert_equal "_petshop_session", Petshop.session_key("/not/a/checkout", local: false)
+  end
+
+  test "a production boot uses the Rails default name" do
+    Dir.mktmpdir do |dir|
+      env = { "RAILS_ENV" => "production", "SECRET_KEY_BASE_DUMMY" => "1", "XDG_STATE_HOME" => dir }
+      script = %q(puts "session_key=#{Rails.application.config.session_options[:key]}")
+      output, status = Open3.capture2e(env, RbConfig.ruby, "bin/rails", "runner", script, chdir: Rails.root.to_s)
+      assert status.success?, output
+      assert_includes output.lines(chomp: true), "session_key=_petshop_session"
+    end
   end
 end
