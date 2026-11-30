@@ -1,10 +1,12 @@
-# The example catalogue. Fixed and deterministic, so Playwright, Bombadil and
-# the report oracles always start from the same data. Idempotent: running it
-# again resets each pet's price and stock to these values.
+# The example catalogue. Fixed and deterministic: a new database, or one
+# after `gmake reset`, always starts from this data, so e2e runs reset first.
+# Safe to run again: it updates names, species and prices, but sets stock only on a new
+# pet. Resetting stock while keeping the orders would sell a pet twice;
+# `gmake reset` starts over.
 #
 # Stock is chosen to exercise boundaries: a pet with stock 1 (sells out on one
 # checkout), one with stock 0 (never addable), and plenty of the rest.
-CATALOGUE = [
+catalogue = [
   # sku,       name,               species,  price_cents, stock
   ["DOG-001", "Biscuit",          "dog",     45_000,      3],
   ["DOG-002", "Pepper",           "dog",     52_500,      1],
@@ -18,9 +20,10 @@ CATALOGUE = [
   ["RBT-001", "Clover",           "rabbit",  15_000,      6]
 ].freeze
 
-CATALOGUE.each do |sku, name, species, price_cents, stock|
+catalogue.each do |sku, name, species, price_cents, stock|
   pet = Pet.find_or_initialize_by(sku: sku)
-  pet.update!(name: name, species: species, price_cents: price_cents, stock: stock)
+  pet.stock = stock if pet.new_record?
+  pet.update!(name: name, species: species, price_cents: price_cents)
 end
 
 puts "seeded #{Pet.count} pets (#{Pet.sum(:stock)} in stock)"

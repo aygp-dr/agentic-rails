@@ -25,6 +25,10 @@ The seeds are a fixed catalogue of 10 pets (`db/seeds.rb`), with stock chosen fo
 - one with stock 0, which can never be added;
 - the rest plentiful.
 
+Seeding again updates names, species and prices but keeps existing stock and orders, so restarting with
+`gmake serve` can't put a sold pet back on sale. `gmake reset` deletes the orders and starts over.
+Stop the server first, because it may keep the old database file open.
+
 | route | what |
 |---|---|
 | `GET /`, `/pets.json`, `/pets/:sku` | the catalogue |
