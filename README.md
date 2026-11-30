@@ -15,7 +15,7 @@ Bare metal: Ruby 3.3.8 pinned by asdf (`.tool-versions`), Rails 8, SQLite. The d
 `XDG_STATE_HOME`.
 
 ```sh
-gmake serve          # migrate, seed, serve on 127.0.0.1:4900 (the review port)
+gmake serve          # migrate, seed only a new database, serve on 127.0.0.1:4900 (the review port); keeps stock and orders
 gmake reset          # drop, recreate and seed: the known starting state for e2e runs
 gmake test           # model and controller tests
 ```
