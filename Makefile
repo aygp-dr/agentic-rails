@@ -12,14 +12,11 @@ help: ## This list
 deps: ## Install gems into vendor/bundle
 	bundle config set --local path vendor/bundle >/dev/null
 	bundle install --quiet
-db: deps ## Migrate and seed the development database (idempotent)
+db: deps ## Migrate and seed the development database (keeps existing stock and orders)
 	bin/rails db:prepare db:seed
 reset: deps ## Drop, recreate and seed: the known starting state for e2e runs
 	bin/rails db:drop db:create db:migrate db:seed
-# Not `db`: the seeds reset every pet's stock but keep the orders, so a restart would sell the same pet twice.
-# db:prepare migrates, and seeds only a database it has just created.
-serve: deps ## Migrate (seed only a new database), then serve on PORT (default 4900); the access log is teed into the state dir
-	bin/rails db:prepare
+serve: db ## Serve on PORT (default 4900); the access log is teed into the state dir
 	mkdir -p $(STATE)
 	bin/rails server -p $(PORT) -b 127.0.0.1 2>&1 | tee -a $(STATE)/server-$(PORT).log
 test: deps ## Model and controller tests
