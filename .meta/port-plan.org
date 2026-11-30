@@ -119,7 +119,9 @@ guess says what would change it.
 - *Oracle for the service graph:* a sibling lab's span model (declared edges vs edges seen in spans) is a
   reference, not the oracle. The domain oracles will go in =bin/report=, recomputed from this app's own records
   (cart totals, order vs cart, one checkout per idempotency key). They aren't built yet: =bin/report= reads
-  only spans. Revisit if a second service appears.
+  only spans. Checking an order against its cart first needs a saved record of the line items and prices,
+  because checkout empties the cart and an order keeps only its totals. How the report reads that record is
+  still open. Revisit if a second service appears.
 
 * Owner's calls
 - *Restarting main (2026-11-29):* agents restart 4900 whenever it helps, without asking, to move faster. The steps
