@@ -14,7 +14,7 @@ deps: ## Install gems into vendor/bundle
 	bundle install --quiet
 db: deps ## Migrate and seed the development database (keeps existing stock and orders)
 	bin/rails db:prepare db:seed
-reset: deps ## Drop, recreate and seed: the known starting state for e2e runs
+reset: deps ## Drop, recreate and seed (stop the server first): the known starting state for e2e runs
 	bin/rails db:drop db:create db:migrate db:seed
 serve: db ## Serve on PORT (default 4900); the access log is teed into the state dir
 	mkdir -p $(STATE)

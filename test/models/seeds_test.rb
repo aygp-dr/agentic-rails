@@ -2,6 +2,9 @@ require "test_helper"
 
 class SeedsTest < ActiveSupport::TestCase
   test "seeding again keeps the stock and orders, and updates the catalogue details" do
+    # The test database outlives a run; start without pets someone else seeded.
+    CartItem.delete_all
+    Pet.delete_all
     seed
     dog = Pet.find_by!(sku: "DOG-002")
     name, price_cents = dog.name, dog.price_cents

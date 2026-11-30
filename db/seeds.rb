@@ -1,6 +1,6 @@
-# The example catalogue. Fixed and deterministic, so Playwright, Bombadil and
-# the report oracles always start from the same data. Safe to run
-# again: it updates names, species and prices, but sets stock only on a new
+# The example catalogue. Fixed and deterministic: a new database, or one
+# after `gmake reset`, always starts from this data, so e2e runs reset first.
+# Safe to run again: it updates names, species and prices, but sets stock only on a new
 # pet. Resetting stock while keeping the orders would sell a pet twice;
 # `gmake reset` starts over.
 #
