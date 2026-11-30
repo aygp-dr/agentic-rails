@@ -22,6 +22,17 @@ Bundler.require(*Rails.groups)
 require_relative "../lib/telemetry/telemetry"
 
 module Petshop
+  # Browsers keep one cookie jar per host, whatever the port, and each local
+  # checkout can have its own secret. With one shared name, opening a second
+  # checkout replaces the first one's session: its cart is lost and its open
+  # forms fail CSRF. So locally the name carries the checkout's path.
+  # Production has one app per host and keeps the Rails default name.
+  def self.session_key(root, local:)
+    return "_petshop_session" unless local
+
+    "_petshop_session_#{Digest::SHA256.hexdigest(Pathname(root).realpath.to_s).first(12)}"
+  end
+
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.0
